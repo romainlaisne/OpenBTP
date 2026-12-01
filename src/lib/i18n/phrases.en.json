@@ -463,7 +463,7 @@
   "Période de travaux": "Work period",
   "Valider l'état": "Approve report",
   "Erreur lors de la mise à jour des données": "Error updating the data",
-  "Commande sous-traitant non trouvée ou non verrouillée": "Subcontractor order not found or not locked",
+  "Subcontractor order not found or not locked": "Subcontractor order not found or not locked",
   "État d'avancement exporté avec succès": "Progress report exported successfully",
   "Erreur lors de l'export de l'état d'avancement": "Error exporting the progress report",
   "Montant de l'état": "Report amount",
