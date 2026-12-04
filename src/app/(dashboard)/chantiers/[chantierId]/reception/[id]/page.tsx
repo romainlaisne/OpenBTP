@@ -789,7 +789,7 @@ export default function ReceptionDetailPage() {
           </div>
           {isPinSectionExpanded && (
             <div className="mt-4 space-y-3">
-              {!reception.estFinalise && <Button variant="outline" size="sm" onClick={() => setShowPinModal(true)}><PlusCircleIcon className="h-4 w-4 mr-2" />Nouveau PIN</Button>}
+              {!reception.estFinalise && <Button variant="outline" size="sm" onClick={() => setShowPinModal(true)}><PlusCircleIcon className="h-4 w-4 mr-2" /><UiText>Nouveau PIN</UiText></Button>}
               {reception.soustraitantPINs && reception.soustraitantPINs.length > 0 ? (
                 <ul className="divide-y divide-gray-200 dark:divide-gray-700">
                   {reception.soustraitantPINs.map((pin) => (
@@ -829,7 +829,7 @@ export default function ReceptionDetailPage() {
       {/* Actions & Filtres Remarques */}
       <div className="sm:flex sm:items-center sm:justify-between mt-6 mb-4">
         <div className="flex items-center space-x-3">
-          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">Liste des Remarques</h2>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-100"><UiText>Liste des Remarques</UiText></h2>
           {!reception.estFinalise && isAdminOrManager && (
             <Link href={`/chantiers/${chantierId}/reception/${id}/nouvelle-remarque`}>
               <Button variant="primary" size="sm"><PlusCircleIcon className="h-5 w-5 mr-2"/><UiText>Ajouter</UiText></Button>

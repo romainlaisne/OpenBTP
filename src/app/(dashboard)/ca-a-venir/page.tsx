@@ -133,7 +133,7 @@ export default function CaAVenirPage() {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-purple-700 dark:hover:text-purple-400 transition-colors"
           >
             <ArrowLeftIcon className="w-4 h-4" />
-            Retour au dashboard
+            <UiText>Retour au dashboard</UiText>
           </Link>
         }
       />

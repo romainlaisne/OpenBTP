@@ -11,6 +11,11 @@ export function localizeUiText(text: string | undefined, locale: AppLocale, enab
   return translateText(locale, text)
 }
 
+export function useUiText(text: string): string {
+  const { locale, uiTranslationsEnabled } = useLocale()
+  return localizeUiText(text, locale, uiTranslationsEnabled)
+}
+
 const messages: Record<AppLocale, Record<string, string>> = {
   fr: {
     'nav.management': 'Gestion',

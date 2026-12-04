@@ -1,6 +1,6 @@
 'use client'
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import React from 'react'
 import {
   FolderOpenIcon,
@@ -47,6 +47,7 @@ const MetrePlanHeader: React.FC<MetrePlanHeaderProps> = ({
   onGenerateShareLink,
   isSaving,
 }) => {
+  const projectNamePlaceholder = useUiText('Nom du projet')
   const {
     pdfDocument,
     currentPage,
@@ -113,8 +114,8 @@ const MetrePlanHeader: React.FC<MetrePlanHeaderProps> = ({
         className="text-sm font-medium text-gray-700 dark:text-gray-200 bg-transparent outline-none border-b border-transparent hover:border-gray-300 dark:hover:border-gray-600 focus:border-indigo-500 transition-colors px-1 min-w-0 w-44"
         value={projectName}
         onChange={e => setProjectName(e.target.value)}
-        title="Nom du projet"
-        placeholder="Nom du projet"
+        title={projectNamePlaceholder}
+        placeholder={projectNamePlaceholder}
       />
 
       <Divider />

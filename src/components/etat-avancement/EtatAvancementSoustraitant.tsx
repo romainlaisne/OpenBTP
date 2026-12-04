@@ -1,7 +1,7 @@
 'use client'
 import { getActiveLocale, intlLocale } from '@/lib/i18n/locale'
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useEffect, useMemo } from 'react'
 import { SoustraitantEtat, EtatAvancementSummary } from '@/types/etat-avancement'
 import { TrashIcon, PlusIcon, PencilSquareIcon } from '@heroicons/react/24/outline'
@@ -26,6 +26,7 @@ export default function EtatAvancementSoustraitant({
   soustraitantId,
   etatId,
 }: EtatAvancementSoustraitantProps) {
+  const commentsPlaceholder = useUiText('Ajoutez vos commentaires ici...')
   // const router = useRouter()
   const [isEditingComments, setIsEditingComments] = useState(false)
   const [commentaires, setCommentaires] = useState(etatAvancement.commentaires || '')
@@ -843,7 +844,7 @@ export default function EtatAvancementSoustraitant({
               onChange={(e) => setCommentaires(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
               rows={4}
-              placeholder="Ajoutez vos commentaires ici..."
+              placeholder={commentsPlaceholder}
             />
           ) : (
             <div className="min-h-[100px] p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">

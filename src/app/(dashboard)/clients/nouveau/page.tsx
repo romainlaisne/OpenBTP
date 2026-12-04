@@ -90,7 +90,7 @@ export default function NouveauClientPage() {
             className="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
           >
             <ArrowLeftIcon className="h-4 w-4 mr-1.5" />
-            <span className="hidden sm:inline">Retour aux clients</span>
+            <span className="hidden sm:inline"><UiText>Retour aux clients</UiText></span>
             <span className="sm:hidden"><UiText>Retour</UiText></span>
           </button>
         }
@@ -115,7 +115,7 @@ export default function NouveauClientPage() {
           <div className="px-6 py-8">
             <div className="flex items-center mb-8">
               <BuildingStorefrontIcon className="h-6 w-6 text-indigo-600 mr-3" />
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Informations du client</h2>
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white"><UiText>Informations du client</UiText></h2>
             </div>
             
             <form onSubmit={handleSubmit} className="space-y-8">

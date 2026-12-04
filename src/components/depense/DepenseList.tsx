@@ -1,7 +1,7 @@
 'use client'
 import { getActiveLocale, intlLocale } from '@/lib/i18n/locale'
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useEffect, useCallback } from 'react'
 import { Depense } from '@/types/depense'
 import { toast } from 'react-hot-toast'
@@ -14,6 +14,7 @@ interface DepenseListProps {
 }
 
 export default function DepenseList({ chantierId, onEdit }: DepenseListProps) {
+  const receiptTitle = useUiText('Voir le justificatif')
   const [depenses, setDepenses] = useState<Depense[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -168,7 +169,7 @@ export default function DepenseList({ chantierId, onEdit }: DepenseListProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
-                        title="Voir le justificatif"
+                        title={receiptTitle}
                       >
                         <DocumentIcon className="h-5 w-5" />
                       </a>

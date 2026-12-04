@@ -1,7 +1,7 @@
 'use client'
 
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -22,6 +22,7 @@ import {
 } from '@heroicons/react/24/outline'
 
 export default function RackAdminPage() {
+  const positionPlaceholder = useUiText('Ex: Atelier principal - Mur est')
   const router = useRouter()
   const [racks, setRacks] = useState<RackWithEmplacements[]>([])
   const [loading, setLoading] = useState(true)
@@ -333,7 +334,7 @@ export default function RackAdminPage() {
                           value={position}
                           onChange={(e) => setPosition(e.target.value)}
                           className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:bg-gray-700 dark:text-white transition-colors"
-                          placeholder="Ex: Atelier principal - Mur est"
+                          placeholder={positionPlaceholder}
                           required
                         />
                       </div>

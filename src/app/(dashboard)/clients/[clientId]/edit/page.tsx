@@ -1,7 +1,7 @@
 'use client'
 import { getActiveLocale, intlLocale } from '@/lib/i18n/locale'
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
@@ -31,6 +31,7 @@ export default function EditClientPage(props: { params: Promise<{ clientId: stri
   const router = useRouter()
   const { data: session } = useSession()
   const [client, setClient] = useState<Client | null>(null)
+  const editTitle = useUiText(client ? `Modifier ${client.nom}` : 'Modifier')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -134,7 +135,7 @@ export default function EditClientPage(props: { params: Promise<{ clientId: stri
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50/20 to-purple-50/10 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900">
       <PageHeader
-        title={`Modifier ${client.nom}`}
+        title={editTitle}
         subtitle={tx("Éditez les informations du client")}
         icon={BuildingStorefrontIcon}
         badgeColor="from-indigo-600 via-purple-600 to-pink-700"
@@ -155,7 +156,7 @@ export default function EditClientPage(props: { params: Promise<{ clientId: stri
           {/* Formulaire d'édition */}
           <div className="bg-white dark:bg-gray-800 shadow rounded-lg">
             <form onSubmit={handleSubmit} className="space-y-6 p-6">
-              <h2 className="text-xl font-bold dark:text-white">Informations du client</h2>
+              <h2 className="text-xl font-bold dark:text-white"><UiText>Informations du client</UiText></h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <FormInput
                 id="nom"

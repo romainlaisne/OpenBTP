@@ -1,6 +1,6 @@
 'use client'
 
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useRef } from 'react'
 import Image from 'next/image'
 import { 
@@ -30,6 +30,7 @@ export default function PhotoUpload({
   existingPhotos = [], 
   maxPhotos = 10
 }: PhotoUploadProps) {
+  const descriptionPlaceholder = useUiText('Description de la photo...')
   const [photos, setPhotos] = useState<PhotoFile[]>(existingPhotos)
   const [isDragging, setIsDragging] = useState(false)
   // const [uploading, setUploading] = useState(false)
@@ -191,7 +192,7 @@ export default function PhotoUpload({
                         rows={2}
                         value={photo.description || ''}
                         onChange={(e) => updatePhotoDetails(index, 'description', e.target.value)}
-                        placeholder="Description de la photo..."
+                        placeholder={descriptionPlaceholder}
                         className="w-full text-sm p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                       />
                     </div>

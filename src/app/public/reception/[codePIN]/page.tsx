@@ -383,7 +383,7 @@ export default function PublicReceptionDetailPage({
         <div className="bg-white dark:bg-gray-800 shadow-lg overflow-hidden rounded-xl border-2 border-gray-200 dark:border-gray-600">
           <div className="px-5 py-5 border-b-2 border-gray-300 dark:border-gray-600 sm:px-6">
             <h3 className="text-xl leading-6 font-bold text-gray-900 dark:text-gray-100">
-              Liste des remarques
+              <UiText>Liste des remarques</UiText>
             </h3>
             <p className="mt-2 text-base font-medium text-gray-700 dark:text-gray-300">
               {reception.remarques.length} <UiText>remarque</UiText>{reception.remarques.length > 1 ? 's' : ''} <UiText>à traiter

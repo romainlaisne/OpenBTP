@@ -312,8 +312,8 @@ export default function ClientsPage() {
             className="inline-flex items-center px-3 py-2 bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 text-sm font-semibold"
           >
             <PlusIcon className="h-4 w-4 mr-1.5" />
-            <span className="hidden sm:inline">Nouveau client</span>
-            <span className="sm:hidden">Nouveau</span>
+            <span className="hidden sm:inline"><UiText>Nouveau client</UiText></span>
+            <span className="sm:hidden"><UiText>Nouveau</UiText></span>
           </Link>
         }
       />
@@ -388,7 +388,7 @@ export default function ClientsPage() {
                   className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
                 >
                   <PlusIcon className="h-4 w-4 mr-2" />
-                  Nouveau client
+                  <UiText>Nouveau client</UiText>
                 </Link>
               </div>
             )}

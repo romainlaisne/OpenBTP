@@ -103,7 +103,7 @@ export default function NouveauTemplatePage() {
 
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
         <h1 className="text-2xl font-bold mb-6 dark:text-white">
-          Nouveau template
+          <UiText>Nouveau template</UiText>
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -146,7 +146,7 @@ export default function NouveauTemplatePage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Nom du template *
+              <UiText>Nom du template *</UiText>
             </label>
             <input
               type="text"
@@ -216,4 +216,3 @@ export default function NouveauTemplatePage() {
     </div>
   )
 }
-

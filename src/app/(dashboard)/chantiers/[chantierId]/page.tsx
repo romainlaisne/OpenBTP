@@ -416,7 +416,7 @@ export default function ChantierConsultationPage(props: { params: Promise<{ chan
                         onClick={() => router.push(`/clients/${chantier.clientId}`)}
                         className="w-full mt-4 px-4 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors text-sm font-medium"
                       >
-                        Voir la fiche client
+                        <UiText>Voir la fiche client</UiText>
                       </button>
                     )}
                   </div>

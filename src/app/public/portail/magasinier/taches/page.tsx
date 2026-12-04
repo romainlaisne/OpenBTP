@@ -463,7 +463,7 @@ export default function MagasinierTachesPage() {
                   id="ajout-titre"
                   value={ajoutTitre}
                   onChange={(e) => setAjoutTitre(e.target.value)}
-                  placeholder="Ex. : Recharger la camionnette pour demain"
+                  placeholder={t('task_description_placeholder')}
                   autoFocus
                   className="w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
                 />

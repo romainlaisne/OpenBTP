@@ -1,6 +1,6 @@
 'use client'
 import { getActiveLocale, intlLocale } from '@/lib/i18n/locale'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import React, { useEffect, useState } from 'react'
 import {
   XMarkIcon,
@@ -43,6 +43,7 @@ const ChantierPlanPickerModal: React.FC<Props> = ({
   onSelectPdf,
   onSelectMplan,
 }) => {
+  const emptyPlansMessage = useUiText('Aucun plan PDF trouvé dans ce chantier')
   const [activeTab, setActiveTab] = useState<Tab>('plans')
   const [documents, setDocuments] = useState<ChantierDocument[]>([])
   const [projects, setProjects] = useState<MetrePlanProject[]>([])
@@ -161,7 +162,7 @@ const ChantierPlanPickerModal: React.FC<Props> = ({
           {!loading && !error && activeTab === 'plans' && (
             <>
               {documents.length === 0 ? (
-                <EmptyState message="Aucun plan PDF trouvé dans ce chantier" />
+                <EmptyState message={emptyPlansMessage} />
               ) : (
                 <ul className="space-y-1">
                   {documents.map(doc => (

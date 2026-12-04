@@ -151,7 +151,7 @@ export default function TemplatesContratsPage() {
       className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-500 to-teal-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:scale-[1.02] hover:shadow-xl"
     >
       <PlusIcon className="h-4 w-4" />
-      Nouveau template
+      <UiText>Nouveau template</UiText>
     </button>
   )
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ArrowLeftIcon, BuildingOfficeIcon, MapPinIcon, CalendarIcon, ClockIcon, PlusIcon, ExclamationCircleIcon, DocumentTextIcon, BuildingOffice2Icon } from '@heroicons/react/24/outline'
@@ -44,6 +44,7 @@ interface FormData {
 }
 
 export default function NouveauChantierPage() {
+  const addressPlaceholder = useUiText('Ex: 123 Rue de la Paix, 75001 Paris')
   const router = useRouter()
   const searchParams = useSearchParams()
   const [clients, setClients] = useState<Client[]>([])
@@ -509,7 +510,7 @@ export default function NouveauChantierPage() {
                       adresseChantier: e.target.value
                     }))}
                     className="w-full pl-12 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition-colors duration-200"
-                    placeholder="Ex: 123 Rue de la Paix, 75001 Paris"
+                    placeholder={addressPlaceholder}
                   />
                 </div>
               </div>
@@ -558,7 +559,7 @@ export default function NouveauChantierPage() {
                     }))}
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 dark:bg-gray-700 dark:text-white transition-colors duration-200"
                   >
-                    <option value="CALENDRIER">Jours calendrier (tous les jours)</option>
+                    <option value="CALENDRIER"><UiText>Jours calendrier (tous les jours)</UiText></option>
                     <option value="OUVRABLE">Jours ouvrables (lun-ven)</option>
                   </select>
                   <p className="text-sm text-gray-500 dark:text-gray-400">

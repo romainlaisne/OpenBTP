@@ -2,7 +2,7 @@
 import { getActiveLocale, intlLocale } from '@/lib/i18n/locale'
 
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useRef } from 'react'
 import { useSelectedChantier } from '@/contexts/SelectedChantierContext'
@@ -65,6 +65,7 @@ interface ChantierDetails {
 }
 
 export default function MobileDashboardPage() {
+  const captureLocationTitle = useUiText('Capturer la localisation GPS')
   const router = useRouter()
   const { selectedChantier, setSelectedChantier } = useSelectedChantier()
   const [chantierDetails, setChantierDetails] = useState<ChantierDetails | null>(null)
@@ -425,7 +426,7 @@ export default function MobileDashboardPage() {
                       onClick={handleCaptureLocation}
                       disabled={capturingLocation}
                       className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                      title="Capturer la localisation GPS"
+                      title={captureLocationTitle}
                     >
                       {capturingLocation ? (
                         <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -596,4 +597,3 @@ export default function MobileDashboardPage() {
     </>
   )
 }
-

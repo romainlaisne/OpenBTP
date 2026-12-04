@@ -1,6 +1,6 @@
 'use client'
 
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState } from 'react'
 import QRCodeScanner from '../outillage/QRCodeScanner'
 
@@ -9,6 +9,7 @@ interface EmplacementQRScannerProps {
 }
 
 export default function EmplacementQRScanner({ onScanComplete }: EmplacementQRScannerProps) {
+  const codePlaceholder = useUiText('Saisir le code QR manuellement (ex: EMP-12345678-1-2)')
   const [error, setError] = useState<string | null>(null)
   const [manualCode, setManualCode] = useState<string>('')
   
@@ -97,7 +98,7 @@ export default function EmplacementQRScanner({ onScanComplete }: EmplacementQRSc
         <div className="flex flex-col md:flex-row gap-2">
           <input
             type="text"
-            placeholder="Saisir le code QR manuellement (ex: EMP-12345678-1-2)"
+            placeholder={codePlaceholder}
             className="flex-grow px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={manualCode}
             onChange={(e) => setManualCode(e.target.value)}
