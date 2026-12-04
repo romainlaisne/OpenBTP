@@ -2,5 +2,11 @@
   "css.validate": false,
   "less.validate": false,
   "scss.validate": false,
-  "postcss.validate": false
+  "postcss.validate": false,
+  "chat.tools.terminal.autoApprove": {
+    "/^git status --short \\| head -5; git branch --show-current; git worktree add \\.\\./OpenBTP-french-audit -b audit/french-scout 2>&1 \\| tail -2; cd \\.\\./OpenBTP-french-audit && ls src src/app \\| head -60; find src -type f \\| wc -l$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
 } 
