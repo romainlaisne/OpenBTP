@@ -1,7 +1,7 @@
 'use client'
 
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 // Rappel Checkinatwork quotidien : mode, heure, jours sans rappel, envoi manuel
 // et état du jour. Chaque envoi est journalisé (preuve pour l'inspection).
 
@@ -39,6 +39,7 @@ const MODES: { valeur: Mode; libelle: string; aide: string }[] = [
 ]
 
 export default function RappelCheckinSettings() {
+  const holidaysPlaceholder = useUiText('2026-12-21:2027-01-01  # Congés d’hiver')
   const [etat, setEtat] = useState<Etat | null>(null)
   const [form, setForm] = useState({ mode: 'DESACTIVE' as Mode, emailTest: '', emailAlerte: '', heure: '06:30', joursFeries: '' })
   const [enCours, setEnCours] = useState(false)
@@ -208,7 +209,7 @@ export default function RappelCheckinSettings() {
           rows={3}
           value={form.joursFeries}
           onChange={(e) => setForm({ ...form, joursFeries: e.target.value })}
-          placeholder={'2026-12-21:2027-01-01  # Congés d’hiver'}
+          placeholder={holidaysPlaceholder}
           className={`mt-1 w-full font-mono ${champ}`}
         />
         <span className="mt-1 block text-xs text-gray-500">

@@ -485,7 +485,7 @@ export default function RapportsVisitePage(props: { params: Promise<{ chantierId
           className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-4 text-base font-semibold text-white shadow-sm hover:bg-blue-700"
         >
           <PlusIcon className="h-5 w-5" />
-          Nouveau rapport
+          <UiText>Nouveau rapport</UiText>
         </Link>
       </div>
 

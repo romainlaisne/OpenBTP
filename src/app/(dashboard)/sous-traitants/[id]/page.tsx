@@ -565,7 +565,7 @@ export default function SousTraitantConsultationPage(
                       <CurrencyEuroIcon className="w-5 h-5" />
                     </div>
                     <span className="font-semibold text-lg text-gray-900 dark:text-white">
-                      Liste de prix
+                      <UiText>Liste de prix</UiText>
                       {lignesTarif.filter(l => l.type === 'LIGNE').length > 0 && (
                         <span className="ml-2 text-gray-400 dark:text-gray-500 font-normal text-sm">
                           ({lignesTarif.filter(l => l.type === 'LIGNE').length} poste{lignesTarif.filter(l => l.type === 'LIGNE').length > 1 ? 's' : ''})
@@ -796,4 +796,3 @@ export default function SousTraitantConsultationPage(
     </>
   )
 }
-

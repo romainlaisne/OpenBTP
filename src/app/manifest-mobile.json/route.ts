@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server'
 import { existsSync } from 'fs'
 import path from 'path'
+import { getRequestLocale } from '@/lib/i18n/server'
+import { translateText } from '@/lib/i18n/translate'
 
 export async function GET() {
+  const locale = await getRequestLocale()
   try {
     // Vérifier quelles icônes sont disponibles
     // Priorité : 1) Icônes uploadées dans images/icons/ 2) Icônes dans public/
@@ -44,7 +47,7 @@ export async function GET() {
     const manifest = {
       name: 'OpenBTP Mobile',
       short_name: 'OpenBTP',
-      description: 'Application mobile de gestion de chantiers',
+      description: translateText(locale, 'Application mobile de gestion de chantiers'),
       start_url: '/mobile',
       display: 'standalone',
       background_color: '#05122B',
@@ -69,7 +72,7 @@ export async function GET() {
     return NextResponse.json(manifest, {
       headers: {
         'Content-Type': 'application/manifest+json',
-        'Cache-Control': 'public, max-age=3600'
+        'Cache-Control': 'private, no-store'
       }
     })
   } catch (error) {
@@ -78,7 +81,7 @@ export async function GET() {
     return NextResponse.json({
       name: 'OpenBTP Mobile',
       short_name: 'OpenBTP',
-      description: 'Application mobile de gestion de chantiers',
+      description: translateText(locale, 'Application mobile de gestion de chantiers'),
       start_url: '/mobile',
       display: 'standalone',
       background_color: '#05122B',
@@ -100,9 +103,9 @@ export async function GET() {
       ]
     }, {
       headers: {
-        'Content-Type': 'application/manifest+json'
+        'Content-Type': 'application/manifest+json',
+        'Cache-Control': 'private, no-store'
       }
     })
   }
 }
-

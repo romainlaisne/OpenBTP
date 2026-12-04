@@ -83,6 +83,7 @@ const STRINGS: Record<Lang, Record<string, string>> = {
     preview_label: "Aperçu",
     description_optional: "Description (optionnel)",
     description_placeholder: "Ajoutez une description ou des commentaires...",
+    task_description_placeholder: "Ex. : Recharger la camionnette pour demain",
     uploading: "Upload en cours...",
     send_photos: "Envoyer les photos",
     instructions: "Instructions",
@@ -240,6 +241,7 @@ const STRINGS: Record<Lang, Record<string, string>> = {
     preview_label: "Preview",
     description_optional: "Description (optional)",
     description_placeholder: "Add a description or comments...",
+    task_description_placeholder: "E.g. Restock the van for tomorrow",
     uploading: "Uploading...",
     send_photos: "Send photos",
     instructions: "Instructions",
@@ -397,6 +399,7 @@ const STRINGS: Record<Lang, Record<string, string>> = {
     preview_label: "Pré-visualização",
     description_optional: "Descrição (opcional)",
     description_placeholder: "Adicione uma descrição ou comentários...",
+    task_description_placeholder: "Ex.: Reabasteça a carrinha para amanhã",
     uploading: "A enviar...",
     send_photos: "Enviar fotos",
     instructions: "Instruções",
@@ -554,6 +557,7 @@ const STRINGS: Record<Lang, Record<string, string>> = {
     preview_label: "Previzualizare",
     description_optional: "Descriere (opțional)",
     description_placeholder: "Adăugați o descriere sau comentarii...",
+    task_description_placeholder: "Ex.: Reaprovizionați camioneta pentru mâine",
     uploading: "Se încarcă...",
     send_photos: "Trimite fotografii",
     instructions: "Instrucțiuni",
@@ -681,4 +685,3 @@ export function portalIntlLocale(lang: Lang): string {
   if (lang === 'ro') return 'ro-RO'
   return 'fr-FR'
 }
-

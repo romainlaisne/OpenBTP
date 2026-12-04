@@ -1,5 +1,5 @@
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import React, { useState } from 'react';
 import { useChat, User } from './context/ChatContext';
 import type { Chat as ChatType } from './context/ChatContext';
@@ -8,6 +8,8 @@ import { dateFnsLocale } from '@/lib/i18n/dates';
 import { useSession } from 'next-auth/react';
 
 const ConversationList: React.FC = () => {
+  const groupNamePlaceholder = useUiText('Nom du groupe')
+  const newConversationLabel = useUiText('Nouvelle conversation')
   const { data: session } = useSession();
   const { chats, openChat, activeChat, loading, createChat } = useChat();
   const [showNewChatModal, setShowNewChatModal] = useState(false);
@@ -131,7 +133,7 @@ const ConversationList: React.FC = () => {
         <button 
           onClick={() => setShowNewChatModal(true)}
           className="text-blue-600 hover:text-blue-800 p-3 rounded-full hover:bg-blue-100 transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Nouvelle conversation"
+          aria-label={newConversationLabel}
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
@@ -208,7 +210,7 @@ const ConversationList: React.FC = () => {
       {showNewChatModal && (
         <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl shadow-xl p-6 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-xl font-bold mb-6">Nouvelle conversation</h3>
+            <h3 className="text-xl font-bold mb-6"><UiText>Nouvelle conversation</UiText></h3>
             
             {/* Type de chat (1:1 ou groupe) */}
             <div className="mb-6">
@@ -227,7 +229,7 @@ const ConversationList: React.FC = () => {
                   type="text" 
                   value={groupName} 
                   onChange={e => setGroupName(e.target.value)} 
-                  placeholder="Nom du groupe" 
+                  placeholder={groupNamePlaceholder}
                   className="w-full p-3 border border-gray-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-blue-300" 
                 />
               )}

@@ -363,7 +363,7 @@ export default function SelectionPostesPage() {
                           <th className="px-4 py-3 text-center text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide"><UiText>Unité</UiText></th>
                           <th className="px-4 py-3 text-right text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide"><UiText>Quantité</UiText></th>
                           <th className="px-4 py-3 text-right text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide">
-                            <div className="flex items-center justify-end gap-1"><CurrencyEuroIcon className="h-3.5 w-3.5" />Prix unit.</div>
+                            <div className="flex items-center justify-end gap-1"><CurrencyEuroIcon className="h-3.5 w-3.5" /><UiText>Prix unit.</UiText></div>
                           </th>
                         </tr>
                       </thead>
@@ -517,7 +517,7 @@ export default function SelectionPostesPage() {
         <div className="fixed top-0 right-0 h-full w-80 z-[110] flex flex-col bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-700 shadow-2xl">
           <div className="flex items-center justify-between px-4 py-3 bg-blue-600 text-white shrink-0">
             <div className="min-w-0">
-              <p className="text-xs opacity-75">Liste de prix</p>
+              <p className="text-xs opacity-75"><UiText>Liste de prix</UiText></p>
               <p className="font-semibold text-sm truncate">{soustraitantNom || 'Sous-traitant'}</p>
             </div>
             <button onClick={() => setTarifsPanelOpen(false)} className="ml-2 p-1 rounded hover:bg-white/20 transition">

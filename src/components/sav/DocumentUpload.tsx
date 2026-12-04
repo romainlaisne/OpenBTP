@@ -1,6 +1,6 @@
 'use client'
 
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useRef } from 'react'
 import { 
   DocumentIcon, 
@@ -33,6 +33,7 @@ export default function DocumentUpload({
   existingDocuments = [], 
   maxDocuments = 20
 }: DocumentUploadProps) {
+  const descriptionPlaceholder = useUiText('Description du document...')
   const [documents, setDocuments] = useState<DocumentFile[]>(existingDocuments)
   const [isDragging, setIsDragging] = useState(false)
   // const [uploading, setUploading] = useState(false)
@@ -235,7 +236,7 @@ export default function DocumentUpload({
                         rows={2}
                         value={document.description || ''}
                         onChange={(e) => updateDocumentDetails(index, 'description', e.target.value)}
-                        placeholder="Description du document..."
+                        placeholder={descriptionPlaceholder}
                         className="w-full text-sm p-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                       />
                     </div>

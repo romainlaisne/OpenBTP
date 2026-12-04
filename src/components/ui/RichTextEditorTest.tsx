@@ -1,10 +1,11 @@
 'use client'
 
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import React, { useState } from 'react'
 import RichTextEditor from './RichTextEditor'
 
 export default function RichTextEditorTest() {
+  const placeholder = useUiText('Tapez du texte ici pour tester...')
   const [content, setContent] = useState('')
 
   return (
@@ -26,7 +27,7 @@ export default function RichTextEditorTest() {
         <RichTextEditor
           value={content}
           onChange={setContent}
-          placeholder="Tapez du texte ici pour tester..."
+          placeholder={placeholder}
           className="min-h-[300px]"
         />
       </div>

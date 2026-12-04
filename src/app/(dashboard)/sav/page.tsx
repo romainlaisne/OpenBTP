@@ -142,7 +142,7 @@ export default function SavListPage() {
                 className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-md px-3 py-2"
               >
                 <option value=""><UiText>Actifs (sans résolus)</UiText></option>
-                <option value="TOUS">Tous les statuts</option>
+                <option value="TOUS"><UiText>Tous les statuts</UiText></option>
                 {Object.values(StatutSAV).map(s => (
                   <option key={s} value={s}>{s}</option>
                 ))}

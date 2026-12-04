@@ -1,7 +1,7 @@
 'use client'
 
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import React, { useState, useEffect } from 'react'
 import { CameraIcon, CloudArrowUpIcon, XMarkIcon, TrashIcon } from '@heroicons/react/24/outline'
 import PhotosContent from './PhotosContent'
@@ -19,6 +19,7 @@ interface UploadedFile {
 }
 
 export default function PhotosTabContent({ chantierId }: PhotosTabContentProps) {
+  const descriptionPlaceholder = useUiText('Ajoutez une description pour ces photos...')
   const { showNotification, NotificationComponent } = useNotification()
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([])
   const [uploading, setUploading] = useState(false)
@@ -239,7 +240,7 @@ export default function PhotosTabContent({ chantierId }: PhotosTabContentProps) 
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Ajoutez une description pour ces photos..."
+                placeholder={descriptionPlaceholder}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
                 rows={3}
               />

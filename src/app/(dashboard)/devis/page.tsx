@@ -2,7 +2,7 @@
 import { getActiveLocale, intlLocale } from '@/lib/i18n/locale'
 
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useEffect, useCallback } from 'react'
 import type { ComponentType, SVGProps } from 'react'
 import Link from 'next/link'
@@ -106,6 +106,8 @@ function loadFilters() {
 }
 
 export default function DevisPage() {
+  const allClientsLabel = useUiText('Tous les clients')
+  const allStatusesLabel = useUiText('Tous les statuts')
   const saved = typeof window !== 'undefined' ? loadFilters() : null
 
   const [devisList, setDevisList] = useState<Devis[]>([])
@@ -292,7 +294,7 @@ export default function DevisPage() {
             searchPlaceholder={tx("Rechercher un client...")}
             emptyMessage={tx("Aucun client trouvé")}
             showAllOption={true}
-            allOptionLabel="Tous les clients"
+            allOptionLabel={allClientsLabel}
             colorScheme="orange"
           />
 
@@ -305,7 +307,7 @@ export default function DevisPage() {
             searchPlaceholder={tx("Rechercher un statut...")}
             emptyMessage={tx("Aucun statut trouvé")}
             showAllOption={true}
-            allOptionLabel="Tous les statuts"
+            allOptionLabel={allStatusesLabel}
             colorScheme="orange"
           />
         </div>
@@ -499,4 +501,3 @@ export default function DevisPage() {
     </div>
   )
 }
-

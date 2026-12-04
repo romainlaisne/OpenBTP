@@ -1,7 +1,10 @@
 import fs from 'fs'
 import path from 'path'
 import { createRequire } from 'module'
-const ts = createRequire(import.meta.url)('typescript')
+import assert from 'node:assert/strict'
+
+const require = createRequire(import.meta.url)
+const ts = require('typescript')
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const phrases = JSON.parse(fs.readFileSync(path.join(root, 'src/lib/i18n/phrases.en.json'), 'utf8'))
@@ -24,10 +27,44 @@ const samples = [
   ['Non autorisé', 'Access denied'],
   ['Chantier non trouvé', 'Project not found'],
   ['Bonjour', 'Hello'],
+  ['Nom du groupe', 'Group name'],
+  ['Ex: Atelier principal - Mur est', 'E.g. Main workshop - East wall'],
+  ['Application de gestion de chantiers', 'Construction project management application'],
+  ['Tous les clients', 'All clients'],
+  ['Nouvelle conversation', 'New conversation'],
+  ['Voir le justificatif', 'View receipt'],
 ]
 for (const [fr, en] of samples) {
   if (lookup(fr) !== en) failures.push(`expected ${JSON.stringify(fr)} -> ${JSON.stringify(en)}, got ${JSON.stringify(lookup(fr))}`)
 }
+
+require.extensions['.ts'] = (loadedModule, filename) => {
+  const source = fs.readFileSync(filename, 'utf8')
+  const output = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
+    },
+    fileName: filename,
+  }).outputText
+  loadedModule._compile(output, filename)
+}
+
+const { localizeApiBody, localizeGeneratedHtml, translateText } = require(path.join(root, 'src/lib/i18n/translate.ts'))
+assert.equal(translateText('en', 'Erreur: network unavailable'), 'Error: network unavailable')
+assert.equal(translateText('en', '2 photo(s) uploadée(s) avec succès'), '2 photos uploaded successfully')
+assert.equal(translateText('en', 'Modifier Romain Laisne'), 'Edit Romain Laisne')
+assert.equal(translateText('en', 'Ouvrier chez Secotech'), 'Worker at Secotech')
+assert.equal(translateText('fr', 'Erreur: réseau indisponible'), 'Erreur: réseau indisponible')
+assert.deepEqual(
+  localizeApiBody('en', { error: 'Erreur: network unavailable', message: 'Erreur de base de données: timeout' }),
+  { error: 'Error: network unavailable', code: 'Erreur: network unavailable', message: 'Database error: timeout' },
+)
+assert.equal(
+  localizeGeneratedHtml('en', '<html lang="fr"><p>Chantier</p></html>'),
+  '<html lang="en"><p>Project</p></html>',
+)
 
 const localeFile = fs.readFileSync(path.join(root, 'src/contexts/LocaleContext.tsx'), 'utf8')
 const frKeys = [...localeFile.matchAll(/'((?:nav|dashboard|login|auth|language|setup)\.[^']+)'\s*:/g)].map((m) => m[1])
@@ -130,6 +167,7 @@ const report = {
   residualSamples,
   failures: failures.length,
 }
+fs.mkdirSync('/tmp/i18n-audit', { recursive: true })
 fs.writeFileSync('/tmp/i18n-audit/check-report.json', JSON.stringify(report, null, 2))
 console.log(JSON.stringify(report, null, 2))
 if (failures.length) {

@@ -192,7 +192,7 @@ export default function ModifierTemplatePage({ params }: { params: Promise<{ id:
 
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Nom du template *
+              <UiText>Nom du template *</UiText>
             </label>
             <input
               type="text"
@@ -261,4 +261,3 @@ export default function ModifierTemplatePage({ params }: { params: Promise<{ id:
     </div>
   )
 }
-

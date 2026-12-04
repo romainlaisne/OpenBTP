@@ -1,6 +1,7 @@
 'use client'
 
 import { tx } from '@/lib/i18n/translate'
+import { useUiText } from '@/contexts/LocaleContext'
 import { useRef, useEffect } from 'react'
 import { useDrag, useDrop } from 'react-dnd'
 import { BarsArrowUpIcon, TrashIcon } from '@heroicons/react/24/outline'
@@ -42,6 +43,7 @@ export default function LigneTarif({
   updateLigne,
   deleteLigne,
 }: LigneTarifProps) {
+  const descriptionPlaceholder = useUiText('Description du travail')
   const ref = useRef<HTMLTableRowElement>(null)
   const dragIconRef = useRef<HTMLDivElement>(null)
   const descriptifRef = useRef<HTMLTextAreaElement>(null)
@@ -155,7 +157,7 @@ export default function LigneTarif({
               t.style.height = 'auto'
               t.style.height = t.scrollHeight + 'px'
             }}
-            placeholder="Description du travail"
+            placeholder={descriptionPlaceholder}
             className={`${inputClass} resize-none overflow-hidden`}
             style={{ minHeight: '2.25rem' }}
           />

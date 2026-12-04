@@ -1,7 +1,7 @@
 'use client'
 
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 // Formulaire de rapport de visite, pensé d'abord pour le téléphone sur chantier.
 // Partagé par la version bureau (/chantiers/[id]/rapports/nouveau) et la
 // version mobile (/mobile/rapports/nouveau).
@@ -184,6 +184,8 @@ export default function RapportVisiteEditeur({
   retourHref,
   apresEnregistrement,
 }: RapportVisiteEditeurProps) {
+  const newTagPlaceholder = useUiText('Nouveau tag (ex. Carreleur, Client…)')
+  const photoCommentPlaceholder = useUiText('Commentaire de la photo…')
   const router = useRouter()
   const enEdition = Boolean(rapportId || ancienDocumentId)
   const cleBrouillon = `rapport-visite:brouillon:${chantierId}:${rapportId ?? (ancienDocumentId ? `doc-${ancienDocumentId}` : 'nouveau')}`
@@ -797,7 +799,7 @@ export default function RapportVisiteEditeur({
           <form className="mt-3 flex gap-2" onSubmit={e => { e.preventDefault(); ajouterTag() }}>
             <input
               className={champ}
-              placeholder="Nouveau tag (ex. Carreleur, Client…)"
+              placeholder={newTagPlaceholder}
               value={nouveauTag}
               onChange={e => setNouveauTag(e.target.value)}
               autoComplete="off"
@@ -922,7 +924,7 @@ export default function RapportVisiteEditeur({
                     <textarea
                       value={p.annotation}
                       onChange={e => { toucher(); majPhoto(p.id, { annotation: e.target.value }) }}
-                      placeholder="Commentaire de la photo…"
+                      placeholder={photoCommentPlaceholder}
                       rows={2}
                       className={`${champ} resize-none`}
                     />

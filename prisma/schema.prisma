@@ -47,7 +47,18 @@ model admintask {
   @@index([completedBy], map: "AdminTask_completedBy_idx")
 }
 
-model pret {
+model project {
+  id                  String      @id
+  machineId           String
+  userId              String
+  datePret            DateTime    @default(now())
+  dateRetourPrevue    DateTime
+  dateRetourEffective DateTime?
+  statut              pret_statut @default(EN_COURS)
+  commentaire         String?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime
+
   id                  String      @id
   machineId           String
   userId              String
@@ -684,7 +695,7 @@ model Avenant {
   @@index([marcheId], map: "Avenant_marcheId_fkey")
 }
 
-model Chantier {
+model project {
   id                   String                 @id @default(cuid())
   chantierId           String                 @unique
   numeroIdentification String?                @unique

@@ -1,6 +1,6 @@
 'use client'
 import { tx } from '@/lib/i18n/translate'
-import { UiText } from '@/contexts/LocaleContext'
+import { UiText, useUiText } from '@/contexts/LocaleContext'
 import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
@@ -39,6 +39,8 @@ export default function EditOuvrierPage(
   const [pin, setPin] = useState('')
   const [savingPin, setSavingPin] = useState(false)
   const [sousTraitantNom, setSousTraitantNom] = useState('')
+  const workerTitle = useUiText(`Modifier ${formData.prenom} ${formData.nom}`)
+  const workerSubtitle = useUiText(`Ouvrier chez ${sousTraitantNom}`)
   const portalLink = typeof window !== 'undefined' 
     ? `${window.location.origin}/public/portail/ouvrier/${params.ouvrierId}` 
     : `/public/portail/ouvrier/${params.ouvrierId}`
@@ -123,8 +125,8 @@ export default function EditOuvrierPage(
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <PageHeader
-        title={`Modifier ${formData.prenom} ${formData.nom}`}
-        subtitle={`Ouvrier chez ${sousTraitantNom}`}
+        title={workerTitle}
+        subtitle={workerSubtitle}
         icon={PencilSquareIcon}
       />
 

@@ -29,6 +29,38 @@ function translateDynamic(text: string): string | null {
   if (text.startsWith('Visite du ')) return `Visit on ${text.slice('Visite du '.length)}`
   if (text.startsWith('Ouvrier chez ')) return `Worker at ${text.slice('Ouvrier chez '.length)}`
 
+  const error = text.match(/^Erreur\s*:\s*(.+)$/)
+  if (error) return `Error: ${error[1]}`
+
+  const uploadError = text.match(/^Erreur lors de l'upload du document \((.+)\)$/)
+  if (uploadError) return `Failed to upload document (${uploadError[1]})`
+
+  const databaseError = text.match(/^Erreur de base de données\s*:\s*(.+)$/)
+  if (databaseError) return `Database error: ${databaseError[1]}`
+
+  const folderError = text.match(/^Erreur lors de la création des dossiers\s*:\s*(.+)$/)
+  if (folderError) return `Error creating folders: ${folderError[1]}`
+
+  const taskStopped = text.match(/^Tâche (.+) arrêtée$/)
+  if (taskStopped) return `Task ${taskStopped[1]} stopped`
+
+  const uploadedPhotos = text.match(/^(\d+) photo\(s\) uploadée\(s\) avec succès$/)
+  if (uploadedPhotos) {
+    const count = Number(uploadedPhotos[1])
+    return `${count} ${count === 1 ? 'photo' : 'photos'} uploaded successfully`
+  }
+
+  const changedTags = text.match(/^(Modifier|Gérer) les tags pour\s*:\s*(.+)$/)
+  if (changedTags) {
+    return `${changedTags[1] === 'Modifier' ? 'Edit' : 'Manage'} tags for: ${changedTags[2]}`
+  }
+
+  const unassignedRemarks = text.match(/^Aucune remarque n'est actuellement assignée à (.+)\.$/)
+  if (unassignedRemarks) return `No remarks are currently assigned to ${unassignedRemarks[1]}.`
+
+  const edited = text.match(/^Modifier (.+)$/)
+  if (edited) return `Edit ${edited[1]}`
+
   const created = text.match(/^Créé le (.+) par (.+)$/)
   if (created) return `Created on ${created[1]} by ${created[2]}`
 
@@ -69,7 +101,7 @@ const BOUNDARY_END = '(?![\\p{L}\\p{N}_-])'
 export function localizeGeneratedHtml(locale: AppLocale, html: string, protectedValues: Array<string | null | undefined> = [], minLength = 2): string {
   if (locale !== 'en' || !html) return html
   const tokens = new Map<string, string>()
-  let out = html
+  let out = html.replace(/(<html\b[^>]*\blang=["'])fr(["'])/gi, '$1en$2')
   const unique = [...new Set(protectedValues.filter((value): value is string => !!value && value.length > 1))]
   unique.sort((a, b) => b.length - a.length)
   unique.forEach((value, index) => {
@@ -110,7 +142,6 @@ export function localizeApiBody(locale: AppLocale, body: unknown): unknown {
   for (const field of ['error', 'message', 'erreur', 'details'] as const) {
     const value = record[field]
     if (typeof value !== 'string') continue
-    if (field !== 'error' && field !== 'erreur' && !hasPhrase(value)) continue
     const translated = translateText(locale, value)
     if (translated === value) continue
     if (field === 'error' && typeof record.code !== 'string') record.code = value
